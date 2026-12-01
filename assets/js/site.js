@@ -112,7 +112,16 @@
   const openFolder = key => {
     const folder=folders[key]; if(!folder) return;
     $('#folderBarTitle').textContent=folder.title; $('#folderTitle').textContent=folder.title; $('#folderDescription').textContent=folder.description;
-    $('#folderFiles').innerHTML=folder.files.map(file=>`<a class="file-item" href="${file[2]}" target="_blank" rel="noreferrer"><b>${file[0]}</b><span>${file[1]} · apri ↗</span></a>`).join('');
+    const files = $('#folderFiles');
+    files.replaceChildren(...folder.files.map(file => {
+      const link = document.createElement('a');
+      link.className = 'file-item';
+      link.href = file[2]; link.target = '_blank'; link.rel = 'noreferrer';
+      const title = document.createElement('b'); title.textContent = file[0];
+      const detail = document.createElement('span'); detail.textContent = file[1] + ' · apri ↗';
+      link.append(title, detail);
+      return link;
+    }));
     $('#desktopWindow')?.classList.add('open'); $$('.desktop-icon').forEach(icon=>icon.classList.toggle('selected',icon.dataset.folder===key));
   };
   $$('.desktop-icon').forEach(icon=>icon.addEventListener('click',()=>openFolder(icon.dataset.folder)));
@@ -211,6 +220,13 @@
     {name:'Studio 74 Srl',area:'Esperienza',status:'Sito',url:'https://www.studio74.it/'}
   ];
   let gridSort={key:'name',dir:1};
-  const renderGrid=()=>{ const q=($('#gridSearch')?.value||'').toLowerCase(),body=$('#projectGridBody'); if(!body)return; const rows=gridRows.filter(r=>Object.values(r).join(' ').toLowerCase().includes(q)).sort((a,b)=>String(a[gridSort.key]).localeCompare(String(b[gridSort.key]))*gridSort.dir); body.innerHTML=rows.map(r=>`<div class="data-grid-row" role="row"><strong role="cell">${r.name}</strong><span role="cell">${r.area}</span><span role="cell"><i class="status-chip">${r.status}</i></span><span role="cell"><a class="grid-open" href="${r.url}" target="_blank" rel="noreferrer">Apri ↗</a></span></div>`).join(''); };
+  const renderGrid=()=>{ const q=($('#gridSearch')?.value||'').toLowerCase(),body=$('#projectGridBody'); if(!body)return; const rows=gridRows.filter(r=>Object.values(r).join(' ').toLowerCase().includes(q)).sort((a,b)=>String(a[gridSort.key]).localeCompare(String(b[gridSort.key]))*gridSort.dir); body.replaceChildren(...rows.map(r => {
+    const row = document.createElement('div'); row.className = 'data-grid-row'; row.setAttribute('role','row');
+    const cell = (tag, text) => { const el = document.createElement(tag); el.setAttribute('role','cell'); if (text !== undefined) el.textContent = text; return el; };
+    const status = cell('span'), chip = document.createElement('i'); chip.className = 'status-chip'; chip.textContent = r.status; status.append(chip);
+    const action = cell('span'), link = document.createElement('a'); link.className = 'grid-open'; link.href = r.url; link.target = '_blank'; link.rel = 'noreferrer'; link.textContent = 'Apri ↗'; action.append(link);
+    row.append(cell('strong',r.name),cell('span',r.area),status,action);
+    return row;
+  })); };
   $('#gridSearch')?.addEventListener('input',renderGrid); $$('[data-sort]').forEach(btn=>btn.addEventListener('click',()=>{const key=btn.dataset.sort;gridSort={key,dir:gridSort.key===key?-gridSort.dir:1};renderGrid()})); renderGrid();
 })();
