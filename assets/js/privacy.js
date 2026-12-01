@@ -16,30 +16,64 @@
   let choice = null;
   let chosenAt = 0;
   let expiryTimer;
-  function readChoice() {
+  let sessionOnly = false;
+  let lastStored = null;
+
+  function isCurrent(at) {
+    return Number.isFinite(at) && at <= Date.now() && Date.now() - at < AGE;
+  }
+
+  function readChoice(force = false) {
+    let raw;
+    try {
+      raw = localStorage.getItem(KEY);
+    } catch {
+      if (sessionOnly && !force && isCurrent(chosenAt)) return;
+      choice = null;
+      chosenAt = 0;
+      sessionOnly = false;
+      return;
+    }
+    if (sessionOnly && !force && raw === lastStored && isCurrent(chosenAt))
+      return;
+    lastStored = raw;
+    sessionOnly = false;
     choice = null;
     chosenAt = 0;
     try {
-      const saved = JSON.parse(localStorage.getItem(KEY) || "null");
-      if (saved && typeof saved.external === "boolean" && Number.isFinite(saved.at) &&
-        saved.at <= Date.now() && Date.now() - saved.at < AGE) {
-        if (!saved.external || saved.version === 2) {
-          choice = saved.external;
-          chosenAt = saved.at;
-        }
+      const saved = JSON.parse(raw || "null");
+      if (
+        saved &&
+        typeof saved.external === "boolean" &&
+        isCurrent(saved.at) &&
+        (!saved.external || saved.version === 2)
+      ) {
+        choice = saved.external;
+        chosenAt = saved.at;
+        return;
       }
-    } catch { /* Unavailable storage: fail closed. */ }
+    } catch {
+      /* Invalid choice: fail closed. */
+    }
+    if (raw !== null) {
+      try {
+        if (localStorage.getItem(KEY) === raw) localStorage.removeItem(KEY);
+        lastStored = null;
+      } catch {
+        /* Invalid choice stays inactive if storage cannot be cleared. */
+      }
+    }
   }
   readChoice();
 
-  function open() {
+  function open(focus = true) {
     banner.hidden = false;
     if (input) input.checked = choice === true;
     if (choices) choices.hidden = true;
     if (save) save.hidden = true;
     if (accept) accept.hidden = false;
     customize?.setAttribute("aria-expanded", "false");
-    reject?.focus();
+    if (focus) reject?.focus();
   }
   function showPlaceholder(frame) {
     const existing = frame.nextElementSibling;
@@ -84,31 +118,42 @@
   }
   function scheduleExpiry() {
     clearTimeout(expiryTimer);
-    if (choice !== null) expiryTimer = setTimeout(checkExpiry, Math.max(0, Math.min(2147483647, chosenAt + AGE - Date.now())));
+    if (choice !== null) {
+      expiryTimer = setTimeout(
+        refreshChoice,
+        Math.max(0, Math.min(2147483647, chosenAt + AGE - Date.now())),
+      );
+    }
   }
-  function checkExpiry() {
-    if (choice !== null && (Date.now() < chosenAt || Date.now() - chosenAt >= AGE)) {
-      choice = null;
-      chosenAt = 0;
+  function refreshChoice(force = false) {
+    const previous = choice;
+    readChoice(force);
+    if (previous !== choice) {
       apply();
-      open();
+      if (choice === null) open(false);
+      else banner.hidden = true;
     }
     scheduleExpiry();
   }
   window.addEventListener("storage", (event) => {
-    if (event.key !== KEY && event.key !== null) return;
-    readChoice();
-    apply();
-    if (choice === null) open();
-    else banner.hidden = true;
-    scheduleExpiry();
+    if (event.key === KEY || event.key === null) refreshChoice(true);
   });
-  window.addEventListener("pageshow", checkExpiry);
-  document.addEventListener("visibilitychange", () => { if (!document.hidden) checkExpiry(); });
+  window.addEventListener("pageshow", () => refreshChoice());
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) refreshChoice();
+  });
   function choose(allow) {
     choice = allow;
     chosenAt = Date.now();
-    try { localStorage.setItem(KEY, JSON.stringify({ external: allow, at: chosenAt, version: 2 })); } catch { /* Session choice still applies. */ }
+    const raw = JSON.stringify({ external: allow, at: chosenAt, version: 2 });
+    try {
+      lastStored = localStorage.getItem(KEY);
+      localStorage.setItem(KEY, raw);
+      lastStored = raw;
+      sessionOnly = false;
+    } catch {
+      sessionOnly = true;
+    }
     apply();
     banner.hidden = true;
     scheduleExpiry();
@@ -126,6 +171,6 @@
   });
   document.querySelectorAll("[data-privacy-open]").forEach(button => button.addEventListener("click", open));
   apply();
-  if (choice === null) open();
+  if (choice === null) open(false);
   scheduleExpiry();
 })();
