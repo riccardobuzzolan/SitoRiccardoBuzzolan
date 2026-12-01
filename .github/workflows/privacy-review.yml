@@ -21,3 +21,10 @@ jobs:
           node-version: 22
       - name: Real browser privacy checks
         run: node scripts/privacy-review-browser.mjs ripetizioni
+      - name: Read public production and preview response headers
+        if: always()
+        run: |
+          for url in 'https://riccardobuzzolan.github.io/SitoRiccardoBuzzolan/' 'https://riccardo-portfolio-ripetizioni.vercel.app/' 'https://riccardo-portfolio-ripetizioni-3hdglzn2z-riccardo-buzzolan.vercel.app/'; do
+            echo "$url"
+            curl --silent --show-error --max-time 25 -I "$url" | grep -Ei '^(HTTP/|location:|content-security-policy:|strict-transport-security:|x-content-type-options:|referrer-policy:|permissions-policy:|x-frame-options:)' || true
+          done
