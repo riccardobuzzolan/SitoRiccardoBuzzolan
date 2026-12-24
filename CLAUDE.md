@@ -19,6 +19,7 @@ HTML, CSS e JavaScript nativi. Nessun framework, package manager o variabile amb
 
 ## Vincoli
 - Canonical, Open Graph, sitemap e robots puntano alla copia GitHub Pages.
+- Titolo, descrizione, Open Graph e h1 parlano di ripetizioni e restano diversi da quelli del portfolio: due pagine quasi uguali si fanno concorrenza in indice.
 - Gli header di sicurezza esistono solo sulla copia Vercel (`vercel.json`): non dichiararli per GitHub Pages.
 - I contenuti esterni si caricano solo con il consenso del visitatore.
 
