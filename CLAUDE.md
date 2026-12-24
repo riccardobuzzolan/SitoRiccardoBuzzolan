@@ -13,12 +13,12 @@ HTML, CSS e JavaScript nativi. Nessun framework, package manager o variabile amb
 
 ## Repo e deploy
 - GitHub: riccardobuzzolan/SitoRiccardoBuzzolan, branch main
-- Produzione e canonical: https://riccardobuzzolan.github.io/SitoRiccardoBuzzolan/ (GitHub Pages)
+- Pubblicazione: https://riccardobuzzolan.github.io/SitoRiccardoBuzzolan/ (GitHub Pages, non indicizzata)
 - Copia Vercel: https://riccardo-portfolio-ripetizioni.vercel.app/. ID del progetto Vercel: da verificare
 - Firebase: non usato
 
 ## Vincoli
-- Canonical, Open Graph, sitemap e robots puntano alla copia GitHub Pages.
+- La pagina è `noindex,follow` con canonical e Open Graph verso il portfolio (https://riccardobuzzolan.github.io/). Niente `sitemap.xml`; `robots.txt` non blocca la scansione, altrimenti il `noindex` non viene letto.
 - Gli header di sicurezza esistono solo sulla copia Vercel (`vercel.json`): non dichiararli per GitHub Pages.
 - I contenuti esterni si caricano solo con il consenso del visitatore.
 

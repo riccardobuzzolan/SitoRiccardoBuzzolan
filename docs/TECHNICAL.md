@@ -6,11 +6,11 @@ Pagina statica dedicata alle ripetizioni a Schio, Vicenza e online, con formazio
 
 ## Pubblicazione e SEO
 
-- Produzione primaria e canonical: https://riccardobuzzolan.github.io/SitoRiccardoBuzzolan/
+- Pubblicazione: https://riccardobuzzolan.github.io/SitoRiccardoBuzzolan/ (non indicizzata)
 - Copia Vercel: https://riccardo-portfolio-ripetizioni.vercel.app/
-- Portfolio generale: https://riccardobuzzolan.github.io/
+- Sito indicizzato e canonical: https://riccardobuzzolan.github.io/
 
-Entrambe le copie restano pubbliche. Canonical, Open Graph, sitemap e robots puntano alla primaria GitHub Pages; la copia Vercel conserva la stessa pagina e lo stesso contenuto. Il canonical indica la preferenza a Google ma non garantisce che Google ignori ogni copia: controllare eventuali duplicazioni in Search Console. Non introdurre redirect fra le copie in entrambe le direzioni.
+Entrambe le copie restano pubbliche ma non indicizzate: `noindex,follow` e canonical verso il portfolio, perché il contenuto è quasi lo stesso. Non c'è `sitemap.xml` e `robots.txt` non blocca la scansione: con il blocco Google non vedrebbe il `noindex`. Per riportare la pagina in indice servono `index,follow`, il canonical su sé stessa, la sitemap e le modifiche a `check-site.mjs`. Non introdurre redirect fra le copie in entrambe le direzioni.
 
 Gli header HTTP di sicurezza sono configurati in `vercel.json` sulla copia Vercel. GitHub Pages non offre una configurazione equivalente di header personalizzati nel repository; non dichiarare che tali header siano applicati anche lì. La CSP permette gli embed Figma, Notion e Substack effettivamente presenti e il CSS dinamico delle interazioni.
 
@@ -21,7 +21,7 @@ Gli header HTTP di sicurezza sono configurati in `vercel.json` sulla copia Verce
 - `assets/js/site.js`: menu, drawer contatto, archivi, carousel ed effetti canvas.
 - `assets/images/portrait.webp`: ritratto estratto dal precedente Base64, con pixel originali invariati.
 - `404.html`: fallback `noindex` con meta refresh e link manuale alla pagina primaria; non usa JavaScript inline.
-- `robots.txt`, `sitemap.xml`, favicon e immagine social: distribuzione e indicizzazione.
+- `robots.txt`, favicon e immagine social: distribuzione e indicizzazione.
 - `site.webmanifest`: scorciatoia standalone relativa alla base di pubblicazione. Non registra un service worker e non offre un'esperienza offline.
 - `scripts/check-site.mjs`: verifiche statiche senza dipendenze.
 - `tests/site.test.mjs`: regressioni del drawer, dei fallback e dei gate.

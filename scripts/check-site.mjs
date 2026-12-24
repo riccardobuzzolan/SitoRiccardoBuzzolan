@@ -3,7 +3,10 @@ import { existsSync, readFileSync, statSync } from 'node:fs';
 import { join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-export const CANONICAL = 'https://riccardobuzzolan.github.io/SitoRiccardoBuzzolan/';
+// Pagina non indicizzata: il canonical punta al portfolio principale.
+export const CANONICAL = 'https://riccardobuzzolan.github.io/';
+// Base di pubblicazione di questa pagina, usata per risolvere i riferimenti locali.
+export const PUBLICATION_BASE = 'https://riccardobuzzolan.github.io/SitoRiccardoBuzzolan/';
 const decode = value => value.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'");
 
 export function attributes(tag) {
@@ -39,7 +42,7 @@ export function inspectHtml(html, name, root) {
   if (name === 'index.html') {
     for (const key of ['og:title', 'og:description', 'og:image', 'og:url', 'twitter:card', 'twitter:image']) if (!meta(key)) errors.push(`${name}: missing ${key}`);
     if (meta('og:url') !== CANONICAL) errors.push(`${name}: Open Graph URL differs from canonical`);
-    if (/\bnoindex\b/.test(meta('robots') ?? '')) errors.push(`${name}: production homepage is noindex`);
+    if (!/\bnoindex\b/.test(meta('robots') ?? '')) errors.push(`${name}: homepage must be noindex (the main portfolio is the indexed site)`);
   } else if (!/\bnoindex\b/.test(meta('robots') ?? '')) errors.push(`${name}: 404 must remain noindex`);
   const ids = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map(match => match[1]);
   if (ids.length !== new Set(ids).size) errors.push(`${name}: duplicate element IDs`);
@@ -60,7 +63,7 @@ export function inspectHtml(html, name, root) {
     if (tag.name === 'label' && tag.attrs.for && !ids.includes(tag.attrs.for)) errors.push(`${name}: label target missing`);
   }
   const refs = [...tags.filter(tag => tag.attrs.rel !== 'canonical').flatMap(tag => [tag.attrs.href, tag.attrs.src, ...(tag.attrs.srcset ? tag.attrs.srcset.split(',').map(part => part.trim().split(/\s+/)[0]) : [])].filter(Boolean)), ...[meta('og:image'), meta('twitter:image')].filter(Boolean)];
-  for (const base of [CANONICAL, 'https://secondary.invalid/']) {
+  for (const base of [PUBLICATION_BASE, 'https://secondary.invalid/']) {
     for (const reference of refs) {
       try {
         const local = localReference(reference, name, base, root);
@@ -94,14 +97,12 @@ export function inspectSource(text, name) {
 export function checkSite(directory = '.') {
   const root = resolve(directory);
   const errors = [];
-  const required = ['index.html', '404.html', 'robots.txt', 'sitemap.xml', 'favicon.ico', 'apple-touch-icon.png', 'social-preview.png', 'assets/css/site.css', 'assets/js/site.js', 'assets/images/portrait.webp'];
+  const required = ['index.html', '404.html', 'robots.txt', 'favicon.ico', 'apple-touch-icon.png', 'social-preview.png', 'assets/css/site.css', 'assets/js/site.js', 'assets/images/portrait.webp'];
   for (const name of required) if (!existsSync(join(root, name))) errors.push(`Missing required file: ${name}`);
   for (const name of ['index.html', '404.html']) if (existsSync(join(root, name))) errors.push(...inspectHtml(readFileSync(join(root, name), 'utf8'), name, root));
   const robots = readFileSync(join(root, 'robots.txt'), 'utf8');
-  if (!robots.includes(`Sitemap: ${CANONICAL}sitemap.xml`) || /^Disallow:\s*\/$/m.test(robots)) errors.push('robots.txt sitemap/blocking mismatch');
-  const sitemap = readFileSync(join(root, 'sitemap.xml'), 'utf8');
-  const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => decode(match[1]));
-  if (!sitemap.includes('http://www.sitemaps.org/schemas/sitemap/0.9') || urls.length !== 1 || urls[0] !== CANONICAL) errors.push('Sitemap must contain the primary homepage only');
+  if (/^Disallow:\s*\/$/m.test(robots) || /^Sitemap:/m.test(robots)) errors.push('robots.txt must not block crawling (noindex needs it) nor list a sitemap');
+  if (existsSync(join(root, 'sitemap.xml'))) errors.push('sitemap.xml must not exist: the page is noindex');
   const vercel = JSON.parse(readFileSync(join(root, 'vercel.json'), 'utf8'));
   if (vercel.redirects?.some(rule => rule.source === '/(.*)') || vercel.rewrites?.some(rule => rule.source === '/(.*)' && rule.destination === '/index.html')) errors.push('Vercel catch-all hides a real 404');
   const manifest = JSON.parse(readFileSync(join(root, 'site.webmanifest'), 'utf8'));
@@ -110,7 +111,7 @@ export function checkSite(directory = '.') {
   for (const match of css.matchAll(/url\(\s*(?:"([^"]*)"|'([^']*)'|([^\s)]+))\s*\)/gi)) {
     const reference = match[1] ?? match[2] ?? match[3];
     if (/^#/.test(reference)) continue;
-    for (const base of [CANONICAL, 'https://secondary.invalid/']) {
+    for (const base of [PUBLICATION_BASE, 'https://secondary.invalid/']) {
       try { const local = localReference(reference, 'assets/css/site.css', base, root); if (local && !existsSync(local.path)) errors.push('CSS references a missing local asset'); } catch { errors.push('Invalid CSS asset URL'); }
     }
   }

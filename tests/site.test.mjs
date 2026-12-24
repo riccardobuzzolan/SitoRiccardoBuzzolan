@@ -4,13 +4,13 @@ import { readFileSync, mkdtempSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import vm from 'node:vm';
-import { CANONICAL, attributes, inspectHtml, inspectSource, localReference } from '../scripts/check-site.mjs';
+import { CANONICAL, PUBLICATION_BASE, attributes, inspectHtml, inspectSource, localReference } from '../scripts/check-site.mjs';
 
 const source = readFileSync(new URL('../assets/js/site.js', import.meta.url), 'utf8');
 
 function runtime({ failedPortrait = false } = {}) {
   const handlers = new Map();
-  const document = { activeElement: null, hidden: false, body: { style: {} }, currentScript: { src: `${CANONICAL}assets/js/site.js` }, addEventListener: () => {} };
+  const document = { activeElement: null, hidden: false, body: { style: {} }, currentScript: { src: `${PUBLICATION_BASE}assets/js/site.js` }, addEventListener: () => {} };
   function element() {
     const classes = new Set();
     return { inert: false, hidden: false, dataset: {},
@@ -59,7 +59,7 @@ test('tutoring draft follows portfolio, has no pricing cards and retains local s
   assert.match(html, /rel="canonical"/);
   assert.match(html, /name="description"/);
   assert.doesNotMatch(html, /(?:@type|class)="Offer"|€|https:\/\/wa\.me\//);
-  assert.match(html, /index,follow/);
+  assert.match(html, /<meta content="noindex,follow" name="robots"\/>/);
   const jsonLd = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
   assert.ok(jsonLd);
   const schema = JSON.parse(jsonLd[1]);
@@ -78,12 +78,12 @@ test('relative assets resolve on Pages and on Vercel; unsafe schemes are rejecte
   const root = mkdtempSync(join(tmpdir(), 'tutoring-links-'));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   writeFileSync(join(root, 'index.html'), '<main id="main"></main>');
-  for (const base of [CANONICAL, 'https://secondary.invalid/']) {
+  for (const base of [PUBLICATION_BASE, 'https://secondary.invalid/']) {
     assert.equal(localReference('./index.html#main', '404.html', base, root).path, join(root, 'index.html'));
     assert.equal(localReference('./index.html#main', '404.html', base, root).hash, 'main');
   }
-  assert.throws(() => localReference('javascript:alert(1)', 'index.html', CANONICAL, root), /Unsafe/);
-  assert.throws(() => localReference('../other.html', 'index.html', CANONICAL, root), /escapes/);
+  assert.throws(() => localReference('javascript:alert(1)', 'index.html', PUBLICATION_BASE, root), /Unsafe/);
+  assert.throws(() => localReference('../other.html', 'index.html', PUBLICATION_BASE, root), /escapes/);
 });
 
 test('static gate catches invalid JSON-LD, broken fragments and missing referenced assets', t => {
