@@ -12,6 +12,8 @@ Pagina statica dedicata alle ripetizioni a Schio, Vicenza e online, con formazio
 
 Entrambe le copie restano pubbliche. Canonical, Open Graph, sitemap e robots puntano alla primaria GitHub Pages; la copia Vercel conserva la stessa pagina e lo stesso contenuto. Il canonical indica la preferenza a Google ma non garantisce che Google ignori ogni copia: controllare eventuali duplicazioni in Search Console. Non introdurre redirect fra le copie in entrambe le direzioni.
 
+La pagina è indicizzata insieme al portfolio, quindi title, description, Open Graph e h1 parlano di ripetizioni e restano diversi da quelli del portfolio (un test controlla title e h1). Due pagine quasi uguali competerebbero tra loro.
+
 Gli header HTTP di sicurezza sono configurati in `vercel.json` sulla copia Vercel. GitHub Pages non offre una configurazione equivalente di header personalizzati nel repository; non dichiarare che tali header siano applicati anche lì. La CSP permette gli embed Figma, Notion e Substack effettivamente presenti e il CSS dinamico delle interazioni.
 
 ## Struttura
