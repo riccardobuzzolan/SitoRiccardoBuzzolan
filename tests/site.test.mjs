@@ -159,3 +159,20 @@ test('no third-party content, cookies or consent banner remain', () => {
   const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
   assert.match(html, /href="\.\/privacy\.html"/);
 });
+
+test("reveal classes added by site.js match the ones shown by site.css", () => {
+  const css = readFileSync(new URL("../assets/css/site.css", import.meta.url), "utf8");
+  const added = [...source.matchAll(/classList\.add\('([\w-]+)'\)/g)].map(match => match[1]);
+  assert.ok(added.includes("visible"));
+  for (const name of ["reveal", "reveal-blur"]) {
+    assert.match(css, new RegExp("\\." + name + "\\.visible\\{[^}]*opacity:1"), name);
+  }
+  assert.doesNotMatch(css, /\.reveal-blur\.is-visible/);
+  const page = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  assert.doesNotMatch(page.slice(page.indexOf("<footer")), /reveal/);
+});
+
+test("compact top bar has two columns so the menu button stays on the right", () => {
+  const css = readFileSync(new URL("../assets/css/site.css", import.meta.url), "utf8");
+  assert.match(css.slice(css.lastIndexOf("@media(max-width:1080px){.topbar{")), /^@media\(max-width:1080px\)\{\.topbar\{grid-template-columns:1fr auto!important\}\}/);
+});
