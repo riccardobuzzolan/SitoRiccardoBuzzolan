@@ -425,7 +425,7 @@
       opacity:0;filter:blur(18px);transform:translateY(30px) scale(.985);
       transition:opacity .85s ease,filter .95s ease,transform .95s cubic-bezier(.2,.8,.2,1);
     }
-    .reveal-blur.is-visible{opacity:1;filter:blur(0);transform:translateY(0) scale(1)}
+    .reveal-blur.visible{opacity:1;filter:blur(0);transform:translateY(0) scale(1)}
     .type-reveal .word-unit{display:inline-block;overflow:hidden;vertical-align:bottom;margin-right:.18em}
     .type-reveal .word-unit>span{
       display:inline-block;transform:translateY(115%);opacity:0;
@@ -1120,3 +1120,6 @@
 .draft-section-notice{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 28px;padding:10px 0;color:#626760;font-size:.76rem;letter-spacing:.015em}
 .draft-section-notice strong{color:#292e2b;font-size:.8rem;font-weight:800}
 .draft-section-notice span{padding:6px 11px;border:1px solid #d9ded8;border-radius:999px;background:#f8f9f7}
+
+/* Barra con solo logo e pulsante menu: due colonne, il pulsante resta a destra. */
+@media(max-width:1080px){.topbar{grid-template-columns:1fr auto!important}}

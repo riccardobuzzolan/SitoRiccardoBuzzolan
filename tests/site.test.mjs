@@ -41,10 +41,9 @@ function runtime({ failedPortrait = false } = {}) {
   return { document, drawer, background, trigger, close, name, select, last, handlers, canvas, scheduled: () => scheduled };
 }
 
-test('tutoring draft follows portfolio, has no pricing cards and retains local search visibility', () => {
+test('tutoring draft, has no pricing cards and retains local search visibility', () => {
   const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
   const beforeFooter = html.slice(0, html.indexOf('</main>'));
-  assert.ok(beforeFooter.indexOf('id="portfolio-completo"') < beforeFooter.indexOf('id="ripetizioni"'));
   assert.ok(beforeFooter.indexOf('id="ripetizioni"') < beforeFooter.indexOf('id="metodo"'));
   assert.ok(beforeFooter.indexOf('id="metodo"') < beforeFooter.indexOf('id="contatti"'));
   assert.match(html, /Sezione in lavorazione · Bozza/);
@@ -104,24 +103,19 @@ test('source security reports the category and file without exposing a matched t
   assert.ok(errors.every(error => !error.includes(token)));
 });
 
-test('Notion uses its genuine iframe embed and the other previews keep working', () => {
+test('page order: ripetizioni, metodo, contatti, formazione, link al portfolio; no portfolio sections', () => {
   const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
-  const frames = [...html.matchAll(/<iframe\b[^>]*><\/iframe>/g)].map(match => match[0]);
-  assert.equal(frames.length, 2);
-  assert.match(html, /id="fiscal-preview-slot"/);
-  assert.match(html, /id="fiscal-preview-init"/);
-  assert.match(frames[0], /data-privacy-src="https:\/\/usa-memory-atlas\.vercel\.app\/"/);
-  assert.equal([...html.matchAll(/data-local-article="\d"/g)].length, 6);
-  assert.equal([...html.matchAll(/class="article-select(?: active)?"/g)].length, 6);
-  assert.match(html, /data-local-article="1"\s*>/);
-  assert.match(html, /assets\/images\/figma-home-light\.png/);
-  assert.match(frames[1], /data-privacy-src="https:\/\/riccardobuzzolan\.notion\.site\/ebd\/368f6793082c8139bd90dc2d61e1a6af"/);
-  assert.match(frames[1], /id="externalPreview5"/);
-  assert.doesNotMatch(html, /class="notion-local(?:-grid|-details)?"/);
-  assert.doesNotMatch(html, /<iframe[^>]*(?:substack\.com|figma\.com)/);
-  assert.doesNotMatch(html, /id="(?:substackFrame|externalPreview[234])"/);
-  assert.match(source, /articlePreviews\.forEach/);
-  assert.match(source, /panel\.hidden=i!==index/);
+  const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
+  const order = ['id="top"', 'id="ripetizioni"', 'id="metodo"', 'id="contatti"', 'id="formazione"', 'id="portfolio"'].map(id => main.indexOf(id));
+  assert.ok(order.every(position => position >= 0), 'every section exists');
+  assert.deepEqual(order, [...order].sort((x, y) => x - y));
+  for (const id of ['progetto-scadenze-fiscali', 'competenze', 'esperienza', 'desktop', 'articoli', 'memory-atlas', 'figma-prototipo', 'portfolio-completo']) {
+    assert.doesNotMatch(html, new RegExp('id="' + id + '"'));
+  }
+  assert.equal([...html.matchAll(/id="contatti"/g)].length, 1);
+  assert.match(main.slice(main.indexOf('id="portfolio"')), /href="https:\/\/riccardobuzzolan\.github\.io\/"/);
+  assert.doesNotMatch(html, /<iframe/);
+  assert.doesNotMatch(html.slice(html.indexOf("<body")), /report-top|study-top|story-num|site-privacy-accent|tutor-pills/);
 });
 
 test('subject table rows keep four cells and show informational email links', () => {
@@ -155,12 +149,30 @@ test('subject table rows keep four cells and show informational email links', ()
 });
 
 
-test('external iframe sources are inert until consent is granted', () => {
+test('no third-party content, cookies or consent banner remain', () => {
+  for (const file of ['index.html', '404.html', 'privacy.html']) {
+    const html = readFileSync(new URL('../' + file, import.meta.url), 'utf8');
+    assert.doesNotMatch(html, /<iframe|<video|data-privacy-src|data-privacy-open|sitePrivacyBanner|privacy\.js|privacy\.css/, file);
+    assert.doesNotMatch(html, /<(?:script|img|source)\b[^>]*\ssrc="https?:\/\//, file);
+    assert.doesNotMatch(html, /<link\b[^>]*rel="stylesheet"[^>]*href="https?:\/\//, file);
+  }
   const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
-  assert.equal([...html.matchAll(/<iframe\b[^>]*data-privacy-src=/g)].length, 2);
-  assert.doesNotMatch(html, /<iframe\b[^>]*\ssrc="https:\/\//);
-  const privacy = readFileSync(new URL('../assets/js/privacy.js', import.meta.url), 'utf8');
-  assert.match(privacy, /frame\.removeAttribute\("src"\)/);
-  assert.match(privacy, /localStorage\.setItem\(KEY/);
-  assert.match(privacy, /siteprivacy:changed/);
+  assert.match(html, /href="\.\/privacy\.html"/);
+});
+
+test("reveal classes added by site.js match the ones shown by site.css", () => {
+  const css = readFileSync(new URL("../assets/css/site.css", import.meta.url), "utf8");
+  const added = [...source.matchAll(/classList\.add\('([\w-]+)'\)/g)].map(match => match[1]);
+  assert.ok(added.includes("visible"));
+  for (const name of ["reveal", "reveal-blur"]) {
+    assert.match(css, new RegExp("\\." + name + "\\.visible\\{[^}]*opacity:1"), name);
+  }
+  assert.doesNotMatch(css, /\.reveal-blur\.is-visible/);
+  const page = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  assert.doesNotMatch(page.slice(page.indexOf("<footer")), /reveal/);
+});
+
+test("compact top bar has two columns so the menu button stays on the right", () => {
+  const css = readFileSync(new URL("../assets/css/site.css", import.meta.url), "utf8");
+  assert.match(css.slice(css.lastIndexOf("@media(max-width:1080px){.topbar{")), /^@media\(max-width:1080px\)\{\.topbar\{grid-template-columns:1fr auto!important\}\}/);
 });
