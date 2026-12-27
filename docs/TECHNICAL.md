@@ -61,8 +61,8 @@ Non aggiungere una rewrite globale verso la homepage: gli URL inesistenti devono
 
 Conservare SHA e deployment verificato. Per Vercel usare il rollback alla produzione precedente dal dashboard, poi preparare un revert in branch. Per GitHub Pages preparare il revert del commit problematico, far passare `Quality / quality` e aggiornare il branch di pubblicazione. Verificare entrambe le copie dopo il rollback; non effettuare reset forzati di `main`.
 
-## Consenso privacy e contenuti incorporati
+## Privacy e contenuti esterni
 
-Il sito mostra un banner con **Accetta**, **Rifiuta** e **Personalizza**. L'anteprima Memory Atlas e l'iframe Notion hanno solo `data-privacy-src` nel codice HTML iniziale; le connessioni esterne partono automaticamente **solo dopo il consenso**. Il rifiuto non impedisce di consultare le pagine; preferenze e revoca sono disponibili nel footer. Il consenso viene ricordato per 185 giorni, periodo non inferiore a sei mesi. L'informativa si trova in `privacy.html`. Google Ads e Google Analytics non vengono introdotti da questa modifica.
+Il sito non incorpora contenuti di terze parti (nessun iframe, video o anteprima esterna), non imposta cookie e non usa la memoria locale del browser. Per questo non c'è un banner di consenso. I collegamenti esterni si aprono solo con un clic. L'informativa si trova in `privacy.html`; non ci sono Google Ads né Google Analytics.
 
-Verifica entrambe le copie pubbliche, il caricamento dei frame dopo il consenso e la revoca usando DevTools → Network. Se un fornitore cambia il proprio trattamento dei dati, ricontrolla le informative e il banner.
+Se si aggiunge un contenuto incorporato o uno strumento di misurazione, serve un nuovo consenso preventivo (banner, blocco del caricamento fino alla scelta, revoca nel footer) e va aggiornata l'informativa. Prima di fonderlo, verificare in DevTools → Network che non parta nessuna richiesta esterna prima della scelta.

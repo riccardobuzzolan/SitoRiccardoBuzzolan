@@ -41,7 +41,6 @@
 <link rel="apple-touch-icon" href="./apple-touch-icon.png"/>
 <link rel="manifest" href="./site.webmanifest"/>
 <link rel="stylesheet" href="./assets/css/site.css"/>
-<link rel="stylesheet" href="./assets/css/privacy.css"/>
 
 
 <meta content="https://riccardobuzzolan.github.io/SitoRiccardoBuzzolan/social-preview.png" property="og:image"/>
@@ -49,24 +48,11 @@
 
     <link rel="icon" type="image/svg+xml" href="./favicon-animated.svg?v=bright-transparent-v7-20261013" data-favicon-motion data-motion="dialogue" />
   <script src="./favicon-motion.js?v=bright-white-v7-20261013" defer></script>
-  <style id="fiscal-project-style">
-.fiscal-feature{max-width:1520px;margin:34px auto 64px;padding:clamp(18px,4vw,44px);background:#f8fafc;border:1px solid #e4e8ee;border-radius:26px;color:#182333;font-family:system-ui,-apple-system,Segoe UI,sans-serif;box-sizing:border-box}
-.fiscal-feature *{box-sizing:border-box}.fiscal-feature-grid{display:grid;grid-template-columns:minmax(230px,.55fr) minmax(0,1.45fr);gap:clamp(18px,3vw,38px);align-items:center}
-.fiscal-feature-copy small{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#53667d;font-weight:700}.fiscal-feature-copy h2{font-size:clamp(28px,3vw,44px);line-height:1.1;letter-spacing:-.04em;margin:14px 0;color:#172437}
-.fiscal-feature-copy p{font-size:16px;line-height:1.65;color:#536174;margin:0 0 22px}
-.fiscal-feature-copy a{display:inline-flex;align-items:center;justify-content:center;text-decoration:none!important;border-radius:12px;background:#18283d;color:white!important;padding:13px 23px;font-size:14px;font-weight:650}
-.fiscal-feature-preview{background:white;border:1px solid #dfe6ee;border-radius:18px;overflow:hidden;box-shadow:0 14px 32px rgba(24,42,65,.08);min-width:0}
-.fiscal-feature-chrome{display:flex;align-items:center;gap:8px;background:#f5f7fa;border-bottom:1px solid #e5eaf0;padding:12px 16px}.fiscal-feature-dot{height:8px;width:8px;border-radius:50%;background:#cad3df}
-.fiscal-feature-domain{font-size:11px;color:#677487;margin-left:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.fiscal-feature iframe{display:block;width:100%;height:720px;border:0;background:#fff}
-@media(max-width:760px){.fiscal-feature{margin:24px 14px 44px;padding:22px}.fiscal-feature-grid{grid-template-columns:1fr}.fiscal-feature iframe{height:450px}}
-</style>
-<link rel="stylesheet" href="./assets/css/ascii-ocean-hero.css?v=20261022" />
+  <link rel="stylesheet" href="./assets/css/ascii-ocean-hero.css?v=20261022" />
 
 <style id="portfolio-section-theme">
-/* Tema portfolio: SOLO stile visivo dalla sezione Esperienza, progetti e strumenti in poi.
-   Non modifica testo, dati, script o componenti prima di #competenze. */
-#competenze,main>#competenze~section {
+/* Tema delle sezioni dopo l'apertura: ripetizioni, metodo, contatti, formazione. */
+main>section:not(.hero) {
   --portfolio-paper:#f8f9fb;--portfolio-card:#fff;--portfolio-soft:#f7f8fa;
   --portfolio-ink:#292e39;--portfolio-muted:#76808f;--portfolio-line:#e8ebf0;
   --portfolio-blue:#385fae;--portfolio-blue-soft:#edf2fb;
@@ -86,160 +72,65 @@
   --shadow-soft:0 6px 22px rgba(41,46,57,.04);
   color:var(--portfolio-ink);font-family:var(--body);-webkit-font-smoothing:antialiased;
 }
-main>#competenze~section{background:var(--portfolio-paper);color:var(--portfolio-ink)}
-#competenze .section-label,main>#competenze~section .section-label{color:#6b81a5;font-weight:700;letter-spacing:.07em}
-#competenze .work-title,main>#competenze~section h2{color:#303847;letter-spacing:-.05em}
-#competenze .work-head p,main>#competenze~section .experience-head p{color:var(--portfolio-muted);line-height:1.7}
-#competenze{background:var(--portfolio-paper)!important;color:var(--portfolio-ink)!important;border-top:1px solid var(--portfolio-line)}
-#competenze .work-head .section-label{color:#6b81a5!important}
-#competenze .work-title{font-size:clamp(2.9rem,6vw,6.1rem);line-height:1.03}
-#competenze .work-title em{color:var(--portfolio-blue)}
-#competenze .feature{background:#fff!important;color:var(--portfolio-ink);border:1px solid var(--portfolio-line);border-radius:12px;box-shadow:none;transition:transform .22s ease,border-color .22s ease}
-#competenze .feature:hover{transform:translateY(-3px);border-color:#c3d3ed}
-#competenze .feature::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:#d6e2f8;z-index:1}
-#competenze .feature.pink::before{background:#efdae0}
-#competenze .feature.yellow::before,#competenze .feature.peach::before{background:#f1e0cb}
-#competenze .feature.mint::before{background:#d8ebdf}
-#competenze .feature.lavender::before{background:#e4dcf0}
-#competenze .feature small{color:#6b81a5;font-size:.68rem;letter-spacing:.075em}
-#competenze .feature h3{color:#303847;font-size:clamp(1.55rem,2.5vw,2.15rem);letter-spacing:-.04em;line-height:1.1}
-#competenze .feature p{color:#697687;line-height:1.6}
-#competenze .feature-visual{background:#f7f9fc;border:1px solid #e8edf4;border-radius:12px 0 0 0;box-shadow:none}
-#competenze .ui-line{background:#dce5f0}
-#competenze .ui-cards i,#competenze .split-view i{background:#fff;border-color:#e4eaf3}
-#competenze .chart-bars i{background:#6486c3}
-#competenze .tabs-visual span{background:#edf2fb;color:#526d98;border:1px solid #dfe8f6;border-radius:7px}
-#competenze .stack-face-wrap{filter:saturate(.78)}
-/* Esperienza: layout invariato, nuovo tema dell'applicazione di riferimento. */
-#esperienza{background:#fff}
-#esperienza .experience-head h2{font-size:clamp(2.8rem,5.6vw,5.6rem);line-height:1.02}
-#esperienza .profile-browser{background:#fff;border:1px solid var(--portfolio-line);border-radius:13px;box-shadow:none}
-#esperienza .profile-top{height:59px;background:#f7f8fa;border-bottom:1px solid var(--portfolio-line)}
-#esperienza .profile-top i{background:#bdcce5!important;width:9px;height:9px}
-#esperienza .profile-top i:nth-child(2){background:#dbcde7!important}
-#esperienza .profile-top i:nth-child(3){background:#c0ddce!important}
-#esperienza .profile-top span{color:var(--portfolio-muted)}
-#esperienza .profile-side{background:#f8f9fb;border-color:var(--portfolio-line)}
-#esperienza .profile-pic{background:linear-gradient(135deg,#e0e8f6,#f4f5fa,#e9f4ee);border-radius:10px}
-#esperienza .profile-pic::after{color:#455f8d}
-#esperienza .profile-side h3,#esperienza .role-pane h3{color:#303847}
-#esperienza .profile-side p,#esperienza .role-pane>p{color:var(--portfolio-muted)}
-#esperienza .profile-links a,#esperienza .profile-link{background:#fff;border:1px solid var(--portfolio-line);border-radius:8px;color:#526174}
-#esperienza .profile-links a:hover{background:#edf2fb;border-color:#d0ddf1;color:#385fae}
-#esperienza .role-tabs button{background:#fff;color:#697789;border:1px solid #e2e7ee;border-radius:8px}
-#esperienza .role-tabs button.active{background:#edf2fb;color:#385fae;border-color:#d4e0f4}
-#esperienza .role-pane .role-meta{color:#607aa8}
-#esperienza .role-pane h3{font-size:clamp(2rem,4vw,4.1rem);line-height:1.04}
-#esperienza .role-pane .role-row{border-color:var(--portfolio-line)}
-#esperienza .role-external{color:#385fae}
-/* Desktop interattivo: il comportamento delle finestre resta originale. */
-main>#competenze~#desktop.portfolio-desktop{background:#f8f9fb!important;border-top:1px solid var(--portfolio-line);border-bottom:1px solid var(--portfolio-line)}
-#desktop .monitor{background:#303847;border-radius:20px 20px 14px 14px;box-shadow:0 20px 48px rgba(48,56,71,.14)}
-#desktop .screen{background:radial-gradient(circle at 22% 22%,#f7ecdd,transparent 34%),radial-gradient(circle at 80% 80%,#dfe7fa,transparent 41%),linear-gradient(135deg,#f8f9fb,#eaf1f8 64%,#e9f5ef)}
-#desktop .desktop-top{background:rgba(255,255,255,.86);color:#445673}
-#desktop .desktop-window{background:rgba(255,255,255,.97);border:1px solid #dbe4f1;box-shadow:0 14px 40px rgba(41,46,57,.12)}
-#desktop .desktop-icon:hover span:last-child,#desktop .desktop-icon.selected span:last-child{background:#385fae}
-#desktop .file-item:hover{background:#f4f7fc;border-color:#c9d7ef}
-/* Articoli, archivi e card con toni chiari e accent blue. */
-#articoli{background:#f8f9fb;border-top:1px solid var(--portfolio-line)}
-#articoli .articles-head h2{font-size:clamp(2.7rem,5.2vw,5.3rem);line-height:1.04}
-#articoli .articles-head>a{color:#385fae;background:#fff;border:1px solid #dce4f0;border-radius:8px}
-#articoli .article-select{background:#fff;color:#303847;border:1px solid var(--portfolio-line);border-radius:10px}
-#articoli .article-select:hover,#articoli .article-select.active{transform:translateX(2px);background:#edf2fb;border-color:#c6d5ed}
-#articoli .article-select small,#articoli .local-article-meta{color:#6680ad}
-#articoli .article-select span,#articoli .local-article-note{color:#76808f}
-#articoli .article-frame-shell,#articoli .carousel-shell,#articoli .data-grid-shell{background:#fff;border:1px solid var(--portfolio-line);border-radius:12px;box-shadow:none}
-#articoli .embed-bar{background:#f7f8fa;border-color:var(--portfolio-line)}
-#articoli .embed-bar i{background:#b9c8e3}
-#articoli .embed-bar i:nth-child(2){background:#e2d4c4}
-#articoli .embed-bar i:nth-child(3){background:#b9dccc}
-#articoli .local-article h3{color:#303847}
-#articoli .local-article-subtitle{color:#385fae}
-#articoli .local-article-copy p{color:#586576}
-#articoli .embed-open{background:#f7f9fc;color:#385fae;border-color:var(--portfolio-line)}
-#articoli .project-slide,#articoli .project-slide:nth-child(n){background:#fff;border:1px solid var(--portfolio-line);border-radius:10px;box-shadow:none}
-#articoli .project-slide:nth-child(4n + 2){background:#f7f9fd}
-#articoli .project-slide:nth-child(4n + 3){background:#faf8fd}
-#articoli .project-slide:nth-child(4n + 4){background:#fdfaf7}
-#articoli .project-slide:hover{border-color:#bfd0ec}
-#articoli .project-slide small{color:#6680ad}
-#articoli .project-slide h4{color:#303847}
-#articoli .project-slide p{color:#687586}
-#articoli .project-slide>span{background:#edf2fb;color:#385fae;border-radius:6px}
-#articoli .data-grid-header{background:#f7f8fa}
-#articoli .data-grid-row{border-color:var(--portfolio-line)}
-#articoli .grid-open{background:#385fae;color:#fff;border-radius:7px}
-#articoli .status-chip{background:#edf2fb!important;color:#526d9a!important}
-#articoli .grid-search input{background:#fff;border:1px solid #dde4ee;color:#303847;border-radius:8px}
-/* Anteprime esterne: cornici e CTA; nessuna modifica a iframe o collegamenti. */
-#memory-atlas,#figma-prototipo,#portfolio-completo{background:#fff;border-top:1px solid var(--portfolio-line)}
-#memory-atlas .atlas-embed-head h2,#figma-prototipo .figma-embed-head h2,#portfolio-completo .notion-embed-head h2{color:#303847;line-height:1.04;font-size:clamp(2.35rem,4.3vw,4.3rem)}
-#memory-atlas .atlas-embed-head p{color:var(--portfolio-muted)}
-#memory-atlas .atlas-embed-head>a,#figma-prototipo .figma-embed-head>a,#portfolio-completo .notion-embed-head>a{display:inline-flex;align-items:center;padding:10px 13px;border:1px solid #dce4f0;border-radius:8px;background:#fff;color:#385fae;text-decoration:none;font-size:.78rem;font-weight:700}
-#memory-atlas .atlas-embed-frame,#figma-prototipo .figma-frame,#portfolio-completo .notion-frame{background:#fff;border:1px solid var(--portfolio-line);border-radius:12px;box-shadow:none;overflow:hidden}
-#figma-prototipo .figma-preview-info{background:#f7f8fa;border-color:var(--portfolio-line)}
-#figma-prototipo .figma-preview-info span,#figma-prototipo .figma-community-link small{color:#627ba8}
-#figma-prototipo .figma-preview-info p,#figma-prototipo .figma-community-link p{color:#718092}
-#figma-prototipo .figma-image-viewport{background:#f8f9fb}
-#figma-prototipo .figma-community-link{background:#fff}
-#figma-prototipo .figma-community-link a{color:#385fae}
-#portfolio-completo .notion-frame>a,#figma-prototipo .figma-frame>a{background:#f7f9fc;border-color:var(--portfolio-line);color:#385fae}
-/* Ripetizioni e metodo, posti dopo il portfolio, seguono la nuova palette. */
+main>section:not(.hero){background:var(--portfolio-paper);color:var(--portfolio-ink)}
+main>section:not(.hero) .section-label{color:#6b81a5;font-weight:700;letter-spacing:.07em}
+main>section:not(.hero) h2{color:#303847;letter-spacing:-.05em}
 #ripetizioni{background:#f8f9fb;border-top:1px solid var(--portfolio-line)}
 #ripetizioni .draft-section-notice,#ripetizioni .draft-section-notice strong{color:#687586}
 #ripetizioni .draft-section-notice span{background:#edf2fb;color:#526e9c;border:1px solid #dbe5f5;border-radius:7px}
 #ripetizioni .tutor-card{background:#fff;border:1px solid var(--portfolio-line);border-radius:13px;box-shadow:none}
 #ripetizioni .tutor-copy h2{color:#303847;font-size:clamp(2.7rem,5.1vw,5.3rem);line-height:1.04}
 #ripetizioni .tutor-copy .serif{color:#385fae}
-#ripetizioni .tutor-pills span{background:#edf2fb;color:#526d98;border:1px solid #dae5f7;border-radius:7px}
 #ripetizioni .tutor-visual{background:#edf2fb}
 #ripetizioni .study-browser{border-color:#e0e6ef;border-radius:12px;box-shadow:0 10px 28px rgba(41,46,57,.08)}
-#ripetizioni .study-top{background:#f7f8fa}
 #ripetizioni .subject-table{border:1px solid var(--portfolio-line);border-radius:12px;box-shadow:none}
 #ripetizioni .subject-table-head{background:#f7f8fa;color:#78869a}
 #ripetizioni .subject-table-row{border-color:var(--portfolio-line)}
 #ripetizioni .subject-table-row .subject-contact .subject-info-link{background:#385fae;color:#fff;border:1px solid #385fae;border-radius:8px}
 #ripetizioni .subject-table-row .subject-contact .subject-info-link:hover{background:#2d4f95}
-#ripetizioni .workstation-inline .pc-sculpture{border:1px solid var(--portfolio-line);border-radius:12px!important;box-shadow:none}
 #metodo{background:#fff}
 #metodo .intro-head h2{font-size:clamp(2.9rem,5.8vw,5.8rem);line-height:1.03}
 #metodo .intro-head h2 em{color:#385fae}
 #metodo .intro-head p{color:var(--portfolio-muted)}
-main>#competenze~.story{background:#f8f9fb}
-main>#competenze~.story .story-item{border-color:var(--portfolio-line)}
-main>#competenze~.story .story-item h3{color:#303847}
-main>#competenze~.story .story-item p{color:var(--portfolio-muted)}
-main>#competenze~.story .scene{border:1px solid var(--portfolio-line);border-radius:13px}
-main>#competenze~.story .scene.mint{background:#e9f5ef}
-main>#competenze~.story .scene.pink{background:#f9ebed}
-main>#competenze~.story .scene.blue{background:#edf2fb}
-main>#competenze~.story .mini-browser{border:1px solid #e2e8f0;border-radius:12px;box-shadow:0 8px 24px rgba(41,46,57,.06)}
-main>#competenze~.story .mini-chrome{background:#f7f8fa}
-main>#competenze~.story .process-icon{background:#edf2fb;color:#385fae}
-main>#competenze~.story .mini-page h4{color:#303847}
-main>#competenze~.story .mini-page p{color:#6b7585}
+main>.story{background:#f8f9fb}
+main>.story .story-item{border-color:var(--portfolio-line)}
+main>.story .story-item h3{color:#303847}
+main>.story .story-item p{color:var(--portfolio-muted)}
+main>.story .scene{border:1px solid var(--portfolio-line);border-radius:13px}
+main>.story .scene.mint{background:#e9f5ef}
+main>.story .scene.pink{background:#f9ebed}
+main>.story .scene.blue{background:#edf2fb}
+main>.story .mini-browser{border:1px solid #e2e8f0;border-radius:12px;box-shadow:0 8px 24px rgba(41,46,57,.06)}
+main>.story .mini-chrome{background:#f7f8fa}
+main>.story .process-icon{background:#edf2fb;color:#385fae}
+main>.story .mini-page h4{color:#303847}
+main>.story .mini-page p{color:#6b7585}
 #contatti.seo-control{background:#303847!important;color:#fff!important}
 #contatti .seo-summary h2{color:#fff}
 #contatti .seo-summary .section-label{color:#b9c9e5}
 #contatti .seo-summary p{color:#d3dbe8}
 #contatti .seo-contact-row a{background:#fff;color:#385fae;border:1px solid #d8e1ef;border-radius:8px}
 #contatti .seo-contact-row a:first-child{background:#dfe8f9;border-color:#dfe8f9;color:#314f86}
-main>#competenze~.final{background:#fff}
-main>#competenze~.final h2{font-size:clamp(2.8rem,6vw,6rem);line-height:1.04}
-main>#competenze~.final .pill{border:1px solid #dde5f0;border-radius:8px}
-main>#competenze~.final .pill.dark{background:#385fae;color:#fff}
-main>#competenze~.final .pill.white{background:#fff;color:#385fae}
-main>#competenze~.final .pill:hover{transform:translateY(-2px);border-color:#b9cbea}
 footer{background:#f8f9fb;color:#76808f;border-color:#e8ebf0}
+/* Pulizia anti AI slop: stesso stile, senza finestre finte, ombre e angoli morbidi. */
+#ripetizioni .draft-section-notice span{padding:0;border:0;border-radius:0;background:transparent}
+#ripetizioni .tutor-subjects{margin:18px 0 26px;line-height:1.7;color:#526d98;font-weight:600}
+#ripetizioni .tutor-card,#ripetizioni .study-browser,#ripetizioni .subject-table{border-radius:0!important;box-shadow:none!important}
+#ripetizioni .study-browser{transform:none!important}
+#ripetizioni .subject-table-row .subject-contact .subject-info-link{border-radius:0}
+main>.story .scene,main>.story .mini-browser{border-radius:0;box-shadow:none}
+.compact-education{max-width:1020px;border-radius:0!important;box-shadow:none!important;border:0!important;background:transparent!important}
+.compact-education .report-body{padding-left:0!important;padding-right:0!important}
+.portfolio-link{padding:56px 0;background:#fff;border-top:1px solid #e8ebf0;color:#303847}
+.portfolio-link .shell{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px}
+.portfolio-link .section-label{color:#6b81a5;font-weight:700;letter-spacing:.07em}
+.portfolio-link p{margin:0;font-size:1.05rem}
+.portfolio-link a{color:#385fae;font-weight:600;text-decoration:underline;text-underline-offset:4px}
 @media(max-width:760px){
- #competenze .work-title{font-size:clamp(2.5rem,10vw,4.2rem)}
- #competenze .feature{border-radius:10px}
- #esperienza .profile-browser,#articoli .article-frame-shell{border-radius:10px}
- #ripetizioni .subject-table-row{border:1px solid #e8ebf0;border-radius:10px;background:#fff}
- #desktop .monitor{border-radius:13px 13px 9px 9px}
+  #ripetizioni .subject-table-row{border:0;border-bottom:1px solid #e8ebf0;border-radius:0;background:transparent}
 }
 @media(prefers-reduced-motion:reduce){
- #competenze .feature:hover,#articoli .project-slide:hover{transform:none}
+  main>.story .scene{transition:none}
 }
 </style>
 </head>
@@ -248,13 +139,13 @@ footer{background:#f8f9fb;color:#76808f;border-color:#e8ebf0}
 <header class="topbar" id="topbar">
 <a class="brand" href="#top"><canvas data-motion-light="identity" data-text="R" data-accent="#dc6d35" style="display:block;width:29px;height:29px;flex:none" aria-hidden="true"></canvas><span>Riccardo</span></a>
 <nav aria-label="Navigazione principale" class="navlinks">
-<a class="magnetic-text" data-magnetic="" href="#formazione">Formazione</a>
-<a class="magnetic-text" data-magnetic="" href="#competenze">Progetti</a>
-<a class="magnetic-text" data-magnetic="" href="#esperienza">Esperienza</a>
-<a class="magnetic-text" data-magnetic="" href="#articoli">Articoli</a>
 <a class="magnetic-text" data-magnetic="" href="#ripetizioni">Ripetizioni · Bozza</a>
+<a class="magnetic-text" data-magnetic="" href="#metodo">Metodo</a>
+<a class="magnetic-text" data-magnetic="" href="#formazione">Formazione</a>
+<a class="magnetic-text" data-magnetic="" href="#contatti">Contatti</a>
+<a class="magnetic-text" data-magnetic="" href="https://riccardobuzzolan.github.io/">Portfolio</a>
 </nav>
-<a class="nav-cta" href="mailto:riccardobuzzolan96@gmail.com?subject=Informazioni%20portfolio">Contattami <span data-icon="arrow"></span></a>
+<a class="nav-cta" href="mailto:riccardobuzzolan96@gmail.com?subject=Informazioni%20sul%20progetto%20ripetizioni">Contattami <span data-icon="arrow"></span></a>
 <button aria-expanded="false" aria-label="Apri menu" class="menu-btn" id="menuBtn"><span data-icon="menu"></span></button>
 </header>
 <main id="main" tabindex="-1">
@@ -278,247 +169,6 @@ footer{background:#f8f9fb;color:#76808f;border-color:#e8ebf0}
 </div>
 </div>
 </section>
-<section id="progetto-scadenze-fiscali" class="fiscal-feature" aria-labelledby="fiscal-feature-title"><div class="fiscal-feature-grid"><div class="fiscal-feature-copy"><h2 id="fiscal-feature-title">Scadenze Fiscali</h2><p>Un sito dedicato alla consultazione delle scadenze fiscali italiane, con calendario e contenuti di approfondimento. Puoi esplorarlo direttamente nell'anteprima.</p><a href="https://scadenze-fiscali.vercel.app/" target="_blank" rel="noopener noreferrer">Apri sito ↗</a></div><div class="fiscal-feature-preview"><div class="fiscal-feature-chrome"><span class="fiscal-feature-dot"></span><span class="fiscal-feature-dot"></span><span class="fiscal-feature-dot"></span><span class="fiscal-feature-domain">scadenze-fiscali.vercel.app</span></div><div id="fiscal-preview-slot" aria-label="Anteprima di Scadenze Fiscali"></div></div></div></section>
-
-<section class="education" id="formazione">
-<div class="shell">
-<div class="report-window reveal compact-education">
-<div class="report-top"><i></i><i></i><i></i><span>Riccardo Buzzolan / Formazione</span></div>
-<div class="report-body">
-<div class="report-heading">
-<div>
-<div class="section-label">FORMAZIONE</div>
-<h2>Economia, <span class="serif">strategia e digitale.</span></h2>
-</div>
-<div class="report-date">AGGIORNATO · 2026</div>
-</div>
-<p class="report-intro">Il mio percorso parte dal diploma in Amministrazione, Finanza e Marketing, prosegue con Economia Aziendale e arriva alla laurea magistrale in Management e Strategia d’Impresa. È la base che uso soprattutto nelle ripetizioni di economia aziendale e nel lavoro sui concetti economici.</p>
-<div class="education-list">
-<article class="edu-row">
-<div class="edu-year">2019–2022</div>
-<div><h3>Laurea magistrale in Management e Strategia d’Impresa</h3><p>Università di Verona, LM-77. Tesi sulla gamification per employee e customer engagement.</p><div class="edu-links"><a href="https://www.univr.it/" rel="noreferrer" target="_blank">Università di Verona ↗</a><a href="https://drive.google.com/file/d/1Ye46psWW9NGoon4RGrpUP4-ete21cFpr/view" rel="noreferrer" target="_blank">Tesi magistrale ↗</a></div></div>
-</article>
-<article class="edu-row">
-<div class="edu-year">2015–2019</div>
-<div><h3>Laurea triennale in Economia Aziendale</h3><p>Università di Verona, L-18. Tesi su digital transformation e smart manufacturing nella metalmeccanica alto vicentina.</p><div class="edu-links"><a href="https://www.univr.it/" rel="noreferrer" target="_blank">Università di Verona ↗</a><a href="https://drive.google.com/file/d/1mXexmbV3Xh-pknDdbaPExGmAfn_DeahO/view" rel="noreferrer" target="_blank">Tesi triennale ↗</a></div></div>
-</article>
-<article class="edu-row">
-<div class="edu-year">2011–2015</div>
-<div><h3>Diploma in Amministrazione, Finanza e Marketing</h3><p>Istituto Tecnico Statale Commerciale “Pasini”, Schio.</p></div>
-</article>
-</div>
-</div>
-</div>
-</div>
-</section>
-<section class="work" id="competenze">
-<div class="shell">
-<div class="work-head reveal">
-<div class="section-label" style="color:rgba(255,255,255,.54)">ESPERIENZA E PROGETTI</div>
-<h2 class="work-title">Esperienza, progetti e <em>strumenti.</em></h2>
-<p>Questa parte raccoglie il mio percorso professionale e alcuni progetti personali: amministrazione, software gestionali, test, prototipi, ricerca e sviluppo web.</p>
-</div>
-<div class="stack-face-wrap work-face-wrap" id="stackFaceWrap">
-<canvas aria-label="Ritratto interattivo ricostruito con particelle" id="stackFaceCanvas"></canvas>
-</div>
-<div class="feature-grid">
-<article class="feature blue f7 reveal">
-<small>ESPERIENZA PROFESSIONALE</small><h3>Analisi funzionale per software amministrativo-fiscali</h3>
-<p>Raccolta dei requisiti, lettura della normativa e traduzione dei flussi operativi in specifiche funzionali per software destinati a studi professionali.</p>
-<div class="feature-visual"><div class="ui-top"><i></i><i></i><i></i></div><div class="ui-line"></div><div class="ui-line w70"></div><div class="ui-cards"><i></i><i></i><i></i></div></div>
-</article>
-<article class="feature pink f5 reveal">
-<small>TEST FUNZIONALI</small><h3>Test, anomalie e criteri di accettazione</h3>
-<p>Casi d’uso, test regressivi, verifica delle correzioni e gestione delle attività in Azure DevOps.</p>
-<div class="feature-visual" style="width:70%"><div class="ui-top"><i></i><i></i><i></i></div><div class="split-view"><i></i><i></i></div></div>
-</article>
-<article class="feature yellow f4 reveal">
-<small>PROTOTIPI</small><h3>Prototipi in Figma</h3>
-<p>Uso mockup e flussi interattivi per chiarire schermate, stati e passaggi prima dello sviluppo.</p>
-<canvas data-motion-light="object" data-accent="#df7650" style="display:block;width:100%;height:145px;margin-top:10px" aria-hidden="true"></canvas>
-</article>
-<article class="feature mint f4 reveal">
-<small>DIDATTICA</small><h3>Schemi ed esercizi per spiegare meglio</h3>
-<p>Materiali sintetici, esempi svolti e percorsi progressivi pensati per studenti delle superiori.</p>
-<div class="feature-visual" style="width:74%;height:50%"><div class="ui-line"></div><div class="ui-line w70"></div><div class="ui-line w45"></div></div>
-</article>
-<article class="feature lavender f4 reveal">
-<small>RICERCA</small><h3>Gamification</h3>
-<p>Tesi e approfondimenti su motivazione, feedback, progressione e comportamento nei prodotti digitali.</p>
-<canvas data-motion-light="orbit" data-accent="#d77341" style="display:block;width:100%;height:150px" aria-hidden="true"></canvas>
-</article>
-<article class="feature peach f8 reveal">
-<small>PROGETTO WEB</small><h3>Portfolio web</h3>
-<p>HTML, CSS e JavaScript usati per organizzare contenuti, progetti e informazioni in un sito responsive.</p>
-<div class="feature-visual"><div class="ui-top"><i></i><i></i><i></i></div><div class="ui-cards"><i></i><i></i><i></i></div><div class="chart-bars" style="height:75px"><i></i><i></i><i></i><i></i><i></i></div></div>
-</article>
-<article class="feature blue f4 reveal">
-<small>STRUMENTI</small><h3>Strumenti e studio</h3>
-<p>Excel e progetti web con HTML, CSS e JavaScript. Sto approfondendo Power BI e Python.</p>
-<div class="tabs-visual"><span>Excel</span><span>Power BI</span><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Python</span></div>
-</article>
-</div>
-</div>
-</section>
-
-
-<section class="experience" id="esperienza">
-<div class="shell">
-<div class="experience-head reveal">
-<div><div class="section-label">ESPERIENZA PROFESSIONALE</div><h2>Amministrazione e<br/><span class="serif">software gestionali.</span></h2></div>
-<p>Dopo l’esperienza in uno studio commercialista ho lavorato nell’ambito dei software amministrativo-fiscali, occupandomi di analisi funzionale, test, prototipi e supporto agli utenti. Questa parte del sito racconta il mio percorso professionale.</p>
-</div>
-<div class="profile-browser reveal">
-<div class="profile-top"><i></i><i></i><i></i><strong>Profilo professionale</strong><span>riccardobuzzolan.work</span></div>
-<div class="profile-body">
-<aside class="profile-side">
-<div class="profile-pic"></div>
-<h3>Riccardo Buzzolan</h3>
-<p>Esperienza con software gestionali e analisi funzionale<br/>Ripetizioni per studenti delle superiori<br/>Schio, Vicenza</p>
-<div class="profile-links">
-<a href="mailto:riccardobuzzolan96@gmail.com"><span>Email</span><span>↗</span></a>
-<a href="https://www.linkedin.com/in/riccardobuzzolan/" rel="noreferrer" target="_blank"><span>LinkedIn</span><span>↗</span></a>
-<a href="https://riccardobuzzolan.substack.com/" rel="noreferrer" target="_blank"><span>Substack</span><span>↗</span></a>
-<a href="https://riccardobuzzolan.notion.site/Riccardo-Buzzolan-368f6793082c8139bd90dc2d61e1a6af?pvs=74" rel="noreferrer" target="_blank"><span>Portfolio Notion</span><span>↗</span></a>
-<div class="profile-link"><span>Modalità</span><span>Ibrido / remoto</span></div>
-</div>
-</aside>
-<div class="profile-content">
-<div class="role-tabs">
-<button class="active" data-role="role1">Studio 74 Srl · 2023–2026</button>
-<button data-role="role2">Studio commercialista · 2021–2023</button>
-</div>
-<article class="role-pane active" id="role1">
-<div class="role-meta">STUDIO 74 SRL · SOFTWARE AMMINISTRATIVO-FISCALE</div>
-<h3>Analisi funzionale per software amministrativo-fiscali.</h3>
-<a class="role-external" href="https://www.studio74.it/" rel="noreferrer" target="_blank">Apri studio74.it ↗</a>
-<p>Attività di analisi funzionale per software rivolti a studi professionali e intermediari, con partecipazione alla prima versione SaaS, alla migrazione cloud e alle verifiche sui processi operativi.</p>
-<div class="role-table">
-<div class="role-row"><b>Requisiti</b><span>Traduzione di richieste operative e adempimenti in regole funzionali.</span></div>
-<div class="role-row"><b>Backlog</b><span>Gestione di attività, anomalie, priorità e verifiche tramite Azure DevOps.</span></div>
-<div class="role-row"><b>Prototipi</b><span>Schermate e flussi in Figma per confrontare soluzione e utilizzo reale.</span></div>
-<div class="role-row"><b>UAT e rilascio</b><span>Test funzionali, supporto al go-live, formazione e assistenza utenti.</span></div>
-</div>
-</article>
-<article class="role-pane" id="role2">
-<div class="role-meta">SUPPORTO AMMINISTRATIVO E FISCALE</div>
-<h3>Esperienza in studio commercialista.</h3>
-<p>Gestione operativa di clienti e adempimenti con Omnia Zucchetti. L’esperienza mi ha dato una base pratica sui processi amministrativi, fiscali e documentali.</p>
-<div class="role-table">
-<div class="role-row"><b>Clienti</b><span>Gestione di circa 15 contribuenti in regime forfettario.</span></div>
-<div class="role-row"><b>Gestionale</b><span>Uso quotidiano di Omnia Zucchetti e dei relativi flussi documentali.</span></div>
-<div class="role-row"><b>Pratiche</b><span>Supporto a detrazioni, prospetti e adempimenti ricorrenti.</span></div>
-<div class="role-row"><b>Superbonus</b><span>Supporto alla documentazione necessaria per il visto di conformità.</span></div>
-</div>
-</article>
-</div>
-</div>
-</div>
-</div>
-</section>
-<section class="section pc-section portfolio-desktop" id="desktop">
-<div class="shell">
-<div class="computer reveal">
-<div class="monitor">
-<div class="camera"></div>
-<div class="screen" id="desktopScreen">
-<div class="desktop-top"><b>R · Archivio</b><span id="desktopClock">09:41</span></div>
-<div class="desktop-icons">
-<button class="desktop-icon" data-folder="projects" type="button"><span class="folder-shape folder-blue"></span><span>Progetti</span></button>
-<button class="desktop-icon" data-folder="research" type="button"><span class="folder-shape folder-violet"></span><span>Articoli</span></button>
-<button class="desktop-icon" data-folder="work" type="button"><span class="folder-shape"></span><span>Esperienza</span></button>
-<button class="desktop-icon" data-folder="study" type="button"><span class="folder-shape folder-green"></span><span>Formazione</span></button>
-</div>
-<div aria-labelledby="folderTitle" aria-modal="false" class="desktop-window" id="desktopWindow" role="dialog">
-<div class="window-bar"><span class="window-dots"><i></i><i></i><i></i></span><span class="window-title" id="folderBarTitle">Progetti</span><button aria-label="Chiudi cartella" class="desktop-close" id="desktopClose" type="button">×</button></div>
-<div class="folder-content"><h3 id="folderTitle">Progetti</h3><p id="folderDescription">Link ai contenuti online.</p><div class="file-list" id="folderFiles"></div></div>
-</div>
-<div aria-hidden="true" class="desktop-dock"><span class="dock-icon"></span><span class="dock-icon"></span><span class="dock-icon"></span><span class="dock-icon"></span></div>
-</div>
-</div>
-<div class="stand-neck"></div><div class="stand-base"></div>
-</div>
-</div>
-</section>
-<script id="fiscal-preview-init" src="./assets/js/fiscal-preview.js" defer></script>
-<section class="articles-section" id="articoli">
-<div class="shell">
-<div class="articles-head reveal">
-<div><div class="section-label">ARTICOLI SUBSTACK</div><h2>Articoli e approfondimenti.</h2></div>
-<a class="pill white" href="https://riccardobuzzolan.substack.com/" rel="noreferrer" target="_blank">Apri Substack ↗</a>
-</div>
-<div class="substack-browser reveal">
-<div aria-label="Seleziona un articolo da visualizzare" class="article-list">
-<button class="article-select" data-substack-url="https://riccardobuzzolan.substack.com/" type="button"><small>SUBSTACK</small><b>Tutti gli articoli</b><span>Apri la home e l’archivio completo.</span></button>
-<button class="article-select active" data-substack-url="https://riccardobuzzolan.substack.com/p/gamificationfinanza" type="button"><small>ARTICOLO</small><b>Gamification e finanza digitale</b><span>Meccaniche di gioco nei prodotti finanziari digitali.</span></button>
-<button class="article-select" data-substack-url="https://riccardobuzzolan.substack.com/p/engagement-gamification-e-digitalizzazione" type="button"><small>ARTICOLO</small><b>Engagement, gamification e digitalizzazione</b><span>Adozione reale, utenti e progetti digitali.</span></button>
-<button class="article-select" data-substack-url="https://riccardobuzzolan.substack.com/p/play-to-survive-la-gamification-del" type="button"><small>ARTICOLO</small><b>Play to Survive</b><span>Gamification e dinamiche di comportamento.</span></button>
-<button class="article-select" data-substack-url="https://riccardobuzzolan.substack.com/p/medaglie-e-gradi-la-gamification" type="button"><small>ARTICOLO</small><b>Medaglie e gradi</b><span>Progressione, status e sistemi di riconoscimento.</span></button>
-<button class="article-select" data-substack-url="https://riccardobuzzolan.substack.com/p/la-guerra-e-un-gioco" type="button"><small>ARTICOLO</small><b>La guerra è un gioco?</b><span>Una riflessione sulle logiche di gioco applicate ad altri contesti.</span></button>
-</div>
-<div class="article-frame-shell"><div class="embed-bar"><i></i><i></i><i></i><span id="substackFrameLabel">riccardobuzzolan.substack.com/p/gamificationfinanza</span></div><div id="substackReader" class="local-reader"><article class="local-article" data-local-article="0" hidden><div class="local-article-meta">SUBSTACK · ARCHIVIO · ANTEPRIMA EDITORIALE</div><h3>Archivio degli articoli</h3><p class="local-article-subtitle">Gamification, engagement e trasformazione digitale.</p><div class="local-article-copy"><p>Seleziona un articolo dall'elenco per leggerne subito una sintesi qui nel portfolio, senza aprire un nuovo sito.</p><p>Per il contenuto integrale e aggiornato utilizza il collegamento alla pubblicazione originale.</p></div><p class="local-article-note">Sintesi dell'articolo. Il testo integrale e aggiornato è disponibile su Substack.</p></article>
-<article class="local-article" data-local-article="1" ><div class="local-article-meta">29 MAGGIO 2026 · ANTEPRIMA EDITORIALE</div><h3>Gamification e finanza digitale</h3><p class="local-article-subtitle">Una finanza più leggibile</p><div class="local-article-copy"><p>Le applicazioni finanziarie usano obiettivi, barre di avanzamento e feedback per rendere comprensibili azioni complesse come risparmio, budgeting e gestione delle spese.</p><p>La stessa logica può diventare problematica nel trading, se notifiche e ricompense incoraggiano operazioni impulsive. L'articolo esamina il confine fra supporto alle buone abitudini e aumento del rischio.</p><p>Il testo approfondisce ricerca sulla gamification e responsabilità nella progettazione dei servizi digitali.</p></div><p class="local-article-note">Sintesi dell'articolo. Il testo integrale e aggiornato è disponibile su Substack.</p></article>
-<article class="local-article" data-local-article="2" hidden><div class="local-article-meta">20 MAGGIO 2026 · ANTEPRIMA EDITORIALE</div><h3>Engagement, gamification e digitalizzazione</h3><p class="local-article-subtitle">Il coinvolgimento cambia i risultati dei progetti digitali</p><div class="local-article-copy"><p>Un software tecnicamente corretto può essere poco utilizzato se le persone non comprendono il valore di un cambiamento o lo percepiscono come un ostacolo.</p><p>L'engagement unisce attenzione, dedizione e partecipazione concreta. Una gamification utile rende il percorso più chiaro: mostra i progressi, offre feedback e aiuta a capire cosa fare dopo.</p><p>L'articolo collega studi sull'engagement, adozione del software e progettazione delle esperienze.</p></div><p class="local-article-note">Sintesi dell'articolo. Il testo integrale e aggiornato è disponibile su Substack.</p></article>
-<article class="local-article" data-local-article="3" hidden><div class="local-article-meta">27 LUGLIO 2026 · ANTEPRIMA EDITORIALE</div><h3>Play to Survive</h3><p class="local-article-subtitle">Gamification e welfare in Venezuela</p><div class="local-article-copy"><p>Il Carnet de la Patria collega identificazione digitale e Sistema Patria, attraverso cui vengono gestiti dati, verifiche e accesso ai programmi sociali.</p><p>Bonus, soglie, notifiche e livelli di accesso mostrano come logiche di gamification possano operare anche nel welfare pubblico e orientare i comportamenti.</p><p>Il caso solleva domande sulle scelte organizzative e sulle conseguenze dell'applicazione di questi meccanismi.</p></div><p class="local-article-note">Sintesi dell'articolo. Il testo integrale e aggiornato è disponibile su Substack.</p></article>
-<article class="local-article" data-local-article="4" hidden><div class="local-article-meta">5 GIUGNO 2026 · ANTEPRIMA EDITORIALE</div><h3>Medaglie e gradi</h3><p class="local-article-subtitle">La gamification prima della gamification</p><div class="local-article-copy"><p>Medaglie, gradi e uniformi hanno reso visibili riconoscimento, status e appartenenza ben prima dell'arrivo dei badge digitali.</p><p>Questi simboli acquistano valore grazie a regole e comunità che li riconoscono; l'icona da sola non basta a produrre un incentivo significativo.</p><p>L'articolo intreccia storia militare, economia degli incentivi e progettazione digitale.</p></div><p class="local-article-note">Sintesi dell'articolo. Il testo integrale e aggiornato è disponibile su Substack.</p></article>
-<article class="local-article" data-local-article="5" hidden><div class="local-article-meta">19 GIUGNO 2026 · ANTEPRIMA EDITORIALE</div><h3>La guerra è un gioco?</h3><p class="local-article-subtitle">La gamification entra nei conflitti</p><div class="local-article-copy"><p>L'uso di droni nella guerra in Ucraina offre un caso di organizzazione tramite prove video, verifiche, punti e nuove risorse.</p><p>L'analisi studia il trasferimento di obiettivi e classifiche in un contesto militare, mantenendo chiara la differenza fra interfaccia simile a un gioco e conseguenze reali.</p><p>Il tema è la progettazione dei comportamenti e degli incentivi in sistemi operativi estremi.</p></div><p class="local-article-note">Sintesi dell'articolo. Il testo integrale e aggiornato è disponibile su Substack.</p></article></div><a class="embed-open" href="https://riccardobuzzolan.substack.com/p/gamificationfinanza" id="substackOpen" rel="noopener noreferrer" target="_blank">Leggi l'articolo completo su Substack ↗</a>
-</div>
-</div>
-<article aria-label="Carosello progetti e ricerca" class="carousel-shell reveal">
-<div class="carousel-head"><div><span>PROGETTI E RICERCA</span><h3>Contenuti online</h3></div><div class="carousel-controls"><button aria-label="Contenuto precedente" id="carouselPrev" type="button">←</button><button aria-label="Contenuto successivo" id="carouselNext" type="button">→</button></div></div>
-<div class="carousel-viewport" id="projectCarousel">
-<div class="carousel-track">
-<a class="project-slide" href="https://usa-memory-atlas.vercel.app/" rel="noreferrer" target="_blank"><small>WEB APP</small><h4>Memory Atlas — nuova versione</h4><p>Mappa delle capitali e ripasso adattivo di USA, Europa e Sud America.</p><span>Apri Memory Atlas ↗</span></a>
-<a class="project-slide" href="https://riccardobuzzolan.github.io/imparacapitalistati/" rel="noreferrer" target="_blank"><small>WEB APP</small><h4>Impara capitali e stati</h4><p>Applicazione didattica per allenare capitali, stati e geografia.</p><span>Apri online ↗</span></a>
-<a class="project-slide" href="https://riccardobuzzolan.notion.site/Riccardo-Buzzolan-368f6793082c8139bd90dc2d61e1a6af?pvs=74" rel="noreferrer" target="_blank"><small>PORTFOLIO</small><h4>Portfolio Notion</h4><p>Raccolta estesa di progetti, tesi, articoli ed esperienza professionale.</p><span>Apri online ↗</span></a>
-<a class="project-slide" href="https://www.figma.com/design/JOqpajXGkd1mJUCCdxGuob/RIccardo-Bz?node-id=194-308" rel="noreferrer" target="_blank"><small>FIGMA</small><h4>Prototipo interattivo</h4><p>Prototipo visuale e interattivo realizzato in Figma.</p><span>Apri su Figma ↗</span></a>
-<a class="project-slide" href="https://www.figma.com/community/file/1679523152246484977" rel="noreferrer" target="_blank"><small>FIGMA COMMUNITY</small><h4>Progetto Community</h4><p>Progetto pubblicato su Figma Community.</p><span>Apri su Figma ↗</span></a>
-<a class="project-slide" href="https://www.figma.com/community/file/1679523452476305396/riccardo-buzzolan" rel="noreferrer" target="_blank"><small>FIGMA COMMUNITY</small><h4>Riccardo Buzzolan</h4><p>Progetto pubblicato su Figma Community.</p><span>Apri su Figma ↗</span></a>
-<a class="project-slide" href="https://riccardobuzzolan.substack.com/p/gamificationfinanza" rel="noreferrer" target="_blank"><small>ARTICOLO</small><h4>Gamification e finanza digitale</h4><p>Analisi delle meccaniche di gioco nei servizi finanziari digitali.</p><span>Leggi ↗</span></a>
-<a class="project-slide" href="https://riccardobuzzolan.substack.com/p/engagement-gamification-e-digitalizzazione" rel="noreferrer" target="_blank"><small>ARTICOLO</small><h4>Engagement e digitalizzazione</h4><p>Utenti, adozione e partecipazione nei progetti digitali.</p><span>Leggi ↗</span></a>
-<a class="project-slide" href="https://drive.google.com/file/d/1Ye46psWW9NGoon4RGrpUP4-ete21cFpr/view" rel="noreferrer" target="_blank"><small>TESI</small><h4>Gamification ed engagement</h4><p>Tesi magistrale su employee e customer engagement.</p><span>Apri PDF ↗</span></a>
-</div>
-</div>
-</article>
-<article class="data-grid-shell reveal archive-real">
-<div class="data-grid-head"><div><span>ARCHIVIO</span><h3>Progetti, articoli e ricerca</h3></div><label class="grid-search">Cerca <input id="gridSearch" placeholder="Filtra contenuti…" type="search"/></label></div>
-<div aria-label="Archivio di progetti, articoli e ricerca" class="data-grid" role="table">
-<div class="data-grid-row data-grid-header" role="row"><button data-sort="name" role="columnheader">Contenuto ↕</button><button data-sort="area" role="columnheader">Tipo ↕</button><button data-sort="status" role="columnheader">Fonte ↕</button><span role="columnheader">Link</span></div>
-<div id="projectGridBody"></div>
-</div>
-</article>
-</div>
-</section>
-<section class="atlas-embed-section" id="memory-atlas" aria-labelledby="memory-atlas-title">
-<div class="shell">
-<div class="atlas-embed-head">
-<div><div class="section-label">WEB APP · GEOGRAFIA</div><h2 id="memory-atlas-title">Memory Atlas.</h2><p>Studia le capitali di USA, Europa e Sud America direttamente dalla mappa. Un progetto interattivo con ripasso adattivo.</p></div>
-<a href="https://usa-memory-atlas.vercel.app/" rel="noopener noreferrer" target="_blank">Apri a schermo intero ↗</a>
-</div>
-<div class="atlas-embed-frame"><iframe id="externalPreview1" title="Memory Atlas: mappa interattiva e quiz delle capitali" data-privacy-src="https://usa-memory-atlas.vercel.app/" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="fullscreen"></iframe></div>
-</div>
-</section>
-<section class="figma-embed-section" id="figma-prototipo"><div class="shell">
-<div class="figma-embed-head reveal"><div><div class="section-label">FIGMA · PROGETTO ORIGINALE</div><h2>Progetti e prototipi.</h2></div><a href="https://www.figma.com/design/JOqpajXGkd1mJUCCdxGuob/RIccardo-Bz?node-id=194-309" rel="noopener noreferrer" target="_blank">Apri il progetto Figma ↗</a></div>
-<div class="figma-frame reveal"><div class="figma-preview-info"><span>ANTEPRIMA AUTENTICA DEL FILE</span><h3>Portfolio · Home / Light</h3><p>Schermata acquisita dal progetto Figma. Scorri verticalmente per esaminare il design oppure apri il file originale.</p></div>
-<div class="figma-image-viewport" tabindex="0" role="region" aria-label="Immagine scorrevole del progetto Figma Home Light"><img src="./assets/images/figma-home-light.png" alt="Schermata del portfolio Figma Home Light, con progetti, tesi e informazioni sul percorso professionale" width="581" height="1800" loading="lazy"></div>
-<a href="https://www.figma.com/design/JOqpajXGkd1mJUCCdxGuob/RIccardo-Bz?node-id=194-309" rel="noopener noreferrer" target="_blank">Esplora il progetto interattivo su Figma ↗</a></div>
-<div class="figma-community-grid">
-<article class="figma-community-card reveal"><div class="figma-community-title"><h3>Figma Community · progetto 1</h3></div><div class="figma-frame figma-community-link"><small>01 / COMMUNITY</small><p>Risorsa pubblicata su Figma Community. Per visualizzare e interagire con il file, utilizza il collegamento originale.</p><a href="https://www.figma.com/community/file/1679523152246484977" rel="noopener noreferrer" target="_blank">Apri su Figma Community ↗</a></div></article>
-<article class="figma-community-card reveal"><div class="figma-community-title"><h3>Figma Community · Riccardo Buzzolan</h3></div><div class="figma-frame figma-community-link"><small>02 / COMMUNITY</small><p>Collegamento al file originale nella community. L'accesso dipende dalle autorizzazioni del servizio.</p><a href="https://www.figma.com/community/file/1679523452476305396/riccardo-buzzolan" rel="noopener noreferrer" target="_blank">Apri su Figma Community ↗</a></div></article>
-</div></div></section>
-<section class="notion-embed-section" id="portfolio-completo">
-<div class="shell">
-<div class="notion-embed-head reveal">
-<div><div class="section-label">PORTFOLIO COMPLETO</div><h2>Progetti, tesi e percorso professionale.</h2></div>
-<a href="https://riccardobuzzolan.notion.site/Riccardo-Buzzolan-368f6793082c8139bd90dc2d61e1a6af?pvs=74" rel="noopener noreferrer" target="_blank">Apri su Notion ↗</a>
-</div>
-<div class="notion-frame reveal">
-<iframe id="externalPreview5" title="Portfolio Notion completo di Riccardo Buzzolan" data-privacy-src="https://riccardobuzzolan.notion.site/ebd/368f6793082c8139bd90dc2d61e1a6af" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-<a href="https://riccardobuzzolan.notion.site/Riccardo-Buzzolan-368f6793082c8139bd90dc2d61e1a6af?pvs=74" rel="noopener noreferrer" target="_blank">Apri la pagina originale su Notion ↗</a>
-</div>
-</div>
-</section>
 <section class="tutoring tutoring-draft" id="ripetizioni">
 <div class="shell">
 <div class="draft-section-notice" role="note"><strong>Ripetizioni</strong><span>Sezione in lavorazione · Bozza</span></div>
@@ -526,14 +176,11 @@ footer{background:#f8f9fb;color:#76808f;border-color:#e8ebf0}
 <div class="tutor-copy">
 <div class="section-label">MATERIE E ARGOMENTI</div>
 <h2>Ripetizioni a Schio<br/><span class="serif">e online.</span></h2>
-<div class="tutor-pills">
-<span>Economia aziendale</span><span>Diritto</span><span>Storia</span><span>Geografia</span><span>Schio · Vicenza · Online</span>
-</div>
+<p class="tutor-subjects">Economia aziendale · Diritto · Storia · Geografia<br/>Schio · Vicenza · Online</p>
 <a class="pill dark" href="mailto:riccardobuzzolan96@gmail.com?subject=Informazioni%20sul%20progetto%20ripetizioni">Richiedi informazioni <span data-icon="arrow"></span></a>
 </div>
 <div class="tutor-visual">
 <div class="study-browser">
-<div class="study-top"><i></i><i></i><i></i></div>
 <div class="study-page">
 <div class="section-label">PIANO DI STUDIO</div>
 <h3>Dalla teoria<br/>all’esercizio.</h3>
@@ -564,14 +211,6 @@ footer{background:#f8f9fb;color:#76808f;border-color:#e8ebf0}
 </div>
 </div>
 </div>
-<div aria-label="Animazione workstation" class="workstation-inline reveal">
-<div class="pc-sculpture workstation-only" id="pcSculpture">
-<div class="pc-sculpture-stage" id="pcSculptureStage">
-<canvas aria-label="Workstation interattiva composta da particelle" id="pcParticleCanvas"></canvas>
-</div>
-</div>
-</div>
-</div>
 </section>
 <section class="intro" id="metodo">
 <div class="shell intro-head reveal">
@@ -584,17 +223,14 @@ footer{background:#f8f9fb;color:#76808f;border-color:#e8ebf0}
 <div class="shell story-grid">
 <div class="story-nav">
 <article class="story-item active" data-story="0">
-<div class="story-num">01</div>
 <h3>Individuiamo la difficoltà</h3>
 <p>Capisco quali passaggi o concetti stanno creando confusione e recuperiamo solo ciò che serve.</p>
 </article>
 <article class="story-item" data-story="1">
-<div class="story-num">02</div>
 <h3>Ricostruiamo l’argomento</h3>
 <p>Usiamo spiegazioni, esempi, schemi, collegamenti o esercizi in base alla materia.</p>
 </article>
 <article class="story-item" data-story="2">
-<div class="story-num">03</div>
 <h3>Provi in autonomia</h3>
 <p>Concludiamo con un nuovo esercizio, alcune domande o una breve esposizione dell’argomento.</p>
 </article>
@@ -602,7 +238,7 @@ footer{background:#f8f9fb;color:#76808f;border-color:#e8ebf0}
 <div class="story-scenes">
 <article class="scene mint reveal" data-scene="0">
 <div class="mini-browser">
-<div class="mini-chrome"><i></i><i></i><i></i><div class="mini-url">Studio / Punto da chiarire</div></div>
+<div class="mini-chrome"><div class="mini-url">Studio / Punto da chiarire</div></div>
 <div class="mini-page">
 <div class="eyebrow">PASSO 1</div>
 <h4>Partiamo da ciò<br/>che non è chiaro.</h4>
@@ -617,8 +253,8 @@ footer{background:#f8f9fb;color:#76808f;border-color:#e8ebf0}
 </div>
 </article>
 <article class="scene pink reveal" data-scene="1">
-<div class="mini-browser" style="transform:rotate(1deg)">
-<div class="mini-chrome"><i></i><i></i><i></i><div class="mini-url">Studio / Schema e pratica</div></div>
+<div class="mini-browser">
+<div class="mini-chrome"><div class="mini-url">Studio / Schema e pratica</div></div>
 <div class="mini-page">
 <div class="eyebrow">PASSO 2</div>
 <h4>Mettiamo ordine<br/>nell’argomento.</h4>
@@ -633,8 +269,8 @@ footer{background:#f8f9fb;color:#76808f;border-color:#e8ebf0}
 </div>
 </article>
 <article class="scene blue reveal" data-scene="2">
-<div class="mini-browser" style="transform:rotate(-.5deg)">
-<div class="mini-chrome"><i></i><i></i><i></i><div class="mini-url">Studio / Verifica finale</div></div>
+<div class="mini-browser">
+<div class="mini-chrome"><div class="mini-url">Studio / Verifica finale</div></div>
 <div class="mini-page">
 <div class="eyebrow">PASSO 3</div>
 <h4>Chiudiamo quando<br/>riesci a farlo da solo.</h4>
@@ -661,15 +297,40 @@ footer{background:#f8f9fb;color:#76808f;border-color:#e8ebf0}
 </div>
 </div>
 </section>
-<section class="final">
+<section class="education" id="formazione">
 <div class="shell">
-<div class="section-label reveal-blur">CONTATTI</div>
-<h2 class="type-reveal">Informazioni sul progetto</h2>
-<div class="final-actions reveal-blur">
-<a class="pill dark" data-magnetic="" href="mailto:riccardobuzzolan96@gmail.com?subject=Informazioni%20sul%20progetto%20ripetizioni"><span class="magnetic-inner">Richiedi informazioni <span data-icon="arrow"></span></span></a>
-<a class="pill white" data-magnetic="" href="#top"><span class="magnetic-inner">Torna all’inizio <span data-icon="arrow"></span></span></a>
-<a class="pill white" data-magnetic="" href="https://riccardobuzzolan.notion.site/Riccardo-Buzzolan-368f6793082c8139bd90dc2d61e1a6af?pvs=74" rel="noreferrer" target="_blank"><span class="magnetic-inner">Portfolio completo <span data-icon="arrow"></span></span></a>
+<div class="report-window reveal compact-education">
+<div class="report-body">
+<div class="report-heading">
+<div>
+<div class="section-label">FORMAZIONE</div>
+<h2>Economia, <span class="serif">strategia e digitale.</span></h2>
 </div>
+</div>
+<p class="report-intro">Il mio percorso parte dal diploma in Amministrazione, Finanza e Marketing, prosegue con Economia Aziendale e arriva alla laurea magistrale in Management e Strategia d’Impresa. È la base che uso soprattutto nelle ripetizioni di economia aziendale e nel lavoro sui concetti economici.</p>
+<div class="education-list">
+<article class="edu-row">
+<div class="edu-year">2019–2022</div>
+<div><h3>Laurea magistrale in Management e Strategia d’Impresa</h3><p>Università di Verona, LM-77. Tesi sulla gamification per employee e customer engagement.</p><div class="edu-links"><a href="https://www.univr.it/" rel="noreferrer" target="_blank">Università di Verona ↗</a><a href="https://drive.google.com/file/d/1Ye46psWW9NGoon4RGrpUP4-ete21cFpr/view" rel="noreferrer" target="_blank">Tesi magistrale ↗</a></div></div>
+</article>
+<article class="edu-row">
+<div class="edu-year">2015–2019</div>
+<div><h3>Laurea triennale in Economia Aziendale</h3><p>Università di Verona, L-18. Tesi su digital transformation e smart manufacturing nella metalmeccanica alto vicentina.</p><div class="edu-links"><a href="https://www.univr.it/" rel="noreferrer" target="_blank">Università di Verona ↗</a><a href="https://drive.google.com/file/d/1mXexmbV3Xh-pknDdbaPExGmAfn_DeahO/view" rel="noreferrer" target="_blank">Tesi triennale ↗</a></div></div>
+</article>
+<article class="edu-row">
+<div class="edu-year">2011–2015</div>
+<div><h3>Diploma in Amministrazione, Finanza e Marketing</h3><p>Istituto Tecnico Statale Commerciale “Pasini”, Schio.</p></div>
+</article>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="portfolio-link" id="portfolio">
+<div class="shell">
+<div class="section-label">PORTFOLIO</div>
+<p>Progetti, esperienza e articoli sono nel portfolio.</p>
+<a href="https://riccardobuzzolan.github.io/">Vai al portfolio</a>
 </div>
 </section>
 </main>
@@ -681,7 +342,7 @@ footer{background:#f8f9fb;color:#76808f;border-color:#e8ebf0}
 <a class="magnetic-text" data-magnetic="" href="mailto:riccardobuzzolan96@gmail.com"><span class="magnetic-inner">Email</span></a>
 <a class="magnetic-text" data-magnetic="" href="https://riccardobuzzolan.substack.com/" rel="noreferrer" target="_blank"><span class="magnetic-inner">Substack</span></a>
 <a class="magnetic-text" data-magnetic="" href="#top"><span class="magnetic-inner">Torna su ↑</span></a>
-<a href="./privacy.html">Privacy e cookie</a><button type="button" data-privacy-open>Preferenze privacy</button>
+<a href="./privacy.html">Privacy e cookie</a>
 </div>
 </div>
 </footer>
@@ -691,24 +352,9 @@ footer{background:#f8f9fb;color:#76808f;border-color:#e8ebf0}
 
 
 
-<section id="sitePrivacyBanner" class="site-privacy" aria-label="Gestione consenso privacy" hidden>
-  <div class="site-privacy-accent" aria-hidden="true">✳</div>
-  <div class="site-privacy-body">
-    <div class="site-privacy-head"><strong>La tua privacy, le tue scelte.</strong><button id="sitePrivacyClose" class="site-privacy-x" type="button" aria-label="Continua senza contenuti esterni">×</button></div>
-    <p>Le anteprime Vercel e Notion possono trasmettere dati tecnici ai fornitori. Accettando, le caricheremo automaticamente. Rifiutando, il sito resta consultabile.</p>
-    <div class="site-privacy-settings" id="sitePrivacyOptions" hidden><label><input id="sitePrivacyExternal" type="checkbox"> <span>Abilita anteprime esterne</span></label><p>Google Ads non è configurato. Nessun consenso pubblicitario viene concesso.</p></div>
-    <div class="site-privacy-buttons">
-      <button id="sitePrivacyReject" class="site-privacy-reject" type="button">Rifiuta</button>
-      <button id="sitePrivacyCustomize" class="site-privacy-customize" type="button" aria-expanded="false" aria-controls="sitePrivacyOptions">Personalizza</button>
-      <button id="sitePrivacyAccept" class="site-privacy-accept" type="button">Accetta tutti</button>
-      <button id="sitePrivacySave" class="site-privacy-accept" type="button" hidden>Salva preferenze</button>
-    </div>
-    <a class="site-privacy-policy" href="./privacy.html">Informativa privacy e cookie</a>
-  </div>
-</section>
 
 <script src="./assets/js/motion-light.js" defer></script>
 <script src="./assets/js/ascii-sharks-hero.js?v=20261023-mobile-motion" defer></script>
 <script src="./assets/js/site.js" defer></script>
-<script src="./assets/js/privacy.js" data-privacy-site="ripetizioni" defer></script></body>
+</body>
 </html>
